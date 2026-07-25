@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lightning Round — Live Trivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="board-glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">⚡</span>
+    <span class="brand-text">LIGHTNING ROUND</span>
+  </div>
+  <div class="scoreboard" aria-live="polite">
+    <div class="score-cell">
+      <span class="score-label">Score</span>
+      <span class="score-value" id="scoreValue">000</span>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-cell">
+      <span class="score-label">Streak</span>
+      <span class="score-value" id="streakValue">0</span>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- SETUP PANEL -->
+  <section class="panel" id="setupPanel">
+    <p class="eyebrow">Round setup</p>
+    <h1 class="panel-title">Pick a category, beat the clock.</h1>
+    <p class="panel-sub">Questions are fetched live from the Open Trivia Database. Ten per round, twenty seconds each.</p>
+
+    <div class="field-row">
+      <label class="field" for="categorySelect">
+        <span class="field-label">Category</span>
+        <select id="categorySelect">
+          <option value="9">General Knowledge</option>
+          <option value="18">Science: Computers</option>
+          <option value="17">Science &amp; Nature</option>
+          <option value="21">Sports</option>
+          <option value="23">History</option>
+          <option value="11">Film</option>
+          <option value="12">Music</option>
+        </select>
+      </label>
+
+      <label class="field" for="difficultySelect">
+        <span class="field-label">Difficulty</span>
+        <select id="difficultySelect">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="btn-primary" id="startBtn">
+      <span>Start round</span>
+      <span class="btn-arrow">→</span>
+    </button>
+
+    <p class="fetch-status" id="fetchStatus"></p>
+  </section>
+
+  <!-- QUIZ PANEL -->
+  <section class="panel panel-quiz hidden" id="quizPanel">
+    <div class="quiz-meta">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quiz-meta-row">
+        <span class="q-count" id="qCount">Question 1 / 10</span>
+        <div class="timer" id="timer">
+          <svg viewBox="0 0 36 36" class="timer-ring">
+            <circle cx="18" cy="18" r="16" class="timer-ring-bg"/>
+            <circle cx="18" cy="18" r="16" class="timer-ring-fill" id="timerRing"/>
+          </svg>
+          <span class="timer-num" id="timerNum">20</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="q-category" id="qCategory">Category</p>
+    <h2 class="q-text" id="qText">Loading question…</h2>
+
+    <div class="answers-grid" id="answersGrid"></div>
+
+    <div class="quiz-footer">
+      <p class="feedback" id="feedback">&nbsp;</p>
+      <button class="btn-secondary hidden" id="nextBtn">Next question</button>
+    </div>
+  </section>
+
+  <!-- RESULTS PANEL -->
+  <section class="panel panel-results hidden" id="resultsPanel">
+    <p class="eyebrow">Round complete</p>
+    <h1 class="panel-title" id="resultsTitle">Nicely played.</h1>
+    <div class="results-tally">
+      <div class="tally-block">
+        <span class="tally-num" id="finalScore">0</span>
+        <span class="tally-label">correct</span>
+      </div>
+      <div class="tally-block">
+        <span class="tally-num" id="finalStreak">0</span>
+        <span class="tally-label">best streak</span>
+      </div>
+      <div class="tally-block">
+        <span class="tally-num" id="finalAccuracy">0%</span>
+        <span class="tally-label">accuracy</span>
+      </div>
+    </div>
+    <button class="btn-primary" id="restartBtn">
+      <span>Play again</span>
+      <span class="btn-arrow">↺</span>
+    </button>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Built with the OpenTDB API &middot; responsive layout &middot; vanilla JS</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
